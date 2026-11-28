@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lev IMC Study Helper</title>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--tx:#1f2328;--mu:#5d6570;--ac:#b4501e;--ac2:#fbe9dd;--bd:#e4ddd2;--ok:#1a7f45;--no:#c0392b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181b;--card:#202226;--tx:#ececec;--mu:#a0a6af;--ac:#f0975f;--ac2:#33261d;--bd:#33363c;--ok:#4cc27d;--no:#ef7a6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17181b;--card:#202226;--tx:#ececec;--mu:#a0a6af;--ac:#f0975f;--ac2:#33261d;--bd:#33363c;--ok:#4cc27d;--no:#ef7a6b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:780px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;margin:.2em 0 .1em}.sub{color:var(--mu);margin:0 0 16px}
+nav{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+nav button,.btn{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 16px;border-radius:999px;cursor:pointer}
+nav button.on,.btn.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-bottom:10px;padding:2px 16px}
+summary{cursor:pointer;font-weight:600;padding:12px 0}
+summary span{color:var(--ac);margin-right:8px}
+details ul{margin:0 0 12px;padding-left:20px}li{margin:5px 0}
+.tip{background:var(--ac2);border-radius:8px;padding:8px 12px;margin:0 0 14px;font-size:.93rem}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:var(--tx);background:transparent;border:1px solid var(--bd);border-radius:8px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.opt:disabled{cursor:default}.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 15%,transparent)}
+.ex{color:var(--mu);font-size:.93rem;margin-top:8px}
+.calc{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:12px}
+input{font:inherit;width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);margin:4px 0 10px}
+.res{font-weight:700;color:var(--ac);font-size:1.15rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+[hidden]{display:none!important}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}#tm{font-size:1.3rem;color:var(--ac);font-variant-numeric:tabular-nums}h2{margin:.2em 0}h3{margin:18px 0 8px}
+</style></head><body><main>
+<h1>Lev IMC Study Helper</h1>
+<p class="sub">Integrated Marketing Communications · Lectures 2–10 · brands to sales promotion</p>
+<nav><button class="on" data-t="notes">Notes</button><button data-t="quiz">Quiz</button><button data-t="calc">Practical</button></nav>
+<section id="notes"></section>
+<section id="quiz" hidden></section>
+<section id="calc" hidden>
+<div class="calc"><b>GRPs</b> = rating (% of target reached by one ad) × number of ads
+<div class="row"><div>Rating %<input id="r" type="number" value="10"></div><div>No. of ads<input id="n" type="number" value="5"></div></div>
+<div class="res" id="g"></div></div>
+<div class="calc"><b>CPM</b> = cost ÷ audience × 1,000
+<div class="row"><div>Cost (GH₵)<input id="c" type="number" value="10000"></div><div>Audience<input id="a" type="number" value="200000"></div></div>
+<div class="res" id="m"></div><div class="ex">Lecture 7 check: Station A (10,000 / 200,000) = 50, Station B (15,000 / 500,000) = 30. Lower CPM = more cost-efficient.</div></div>
+<div id="more"></div></section>
+<script>
+const N=[
+["2 · Brand management","Brand image is what customers think, not what the company wishes. Desired image ≠ actual image.",[
+"<b>Brand image</b>: feelings, perceptions and beliefs people hold. Built by ads, promos, selling, website, social media, packaging, staff.",
+"<b>Image components</b>: product quality, problem solving, customer service, publicity, customer experience, employees, advertising, corporate actions.",
+"<b>Consumer role</b>: assurance, lower perceived risk, saves search time, psychological reinforcement, social acceptance. <b>Company role</b>: easier launches, premium price, loyalty, word of mouth, channel power, better recruits, capital access.",
+"<b>Name types</b>: Overt (says what it does, Ghana Post), Implied (hints, FedEx), Conceptual (an idea, Google), Iconoclastic (unusual, Apple, Samsung).",
+"<b>Brand types</b>: family brand, extension (risk: damages parent), flanker (new brand, same category; risk: cannibalisation), private brand (retailer-owned, e.g. Melcom).",
+"<b>Co-branding</b>: ingredient (Intel in Dell), cooperative (joint product, e.g. Liberty & Vanguard), complementary (promoted together).",
+"<b>Logos</b>: stimulus codability = shared meaning. Four tests: recognisable, familiar, consensual meaning, positive feelings. Keep simple and media-transferable.",
+"<b>Rejuvenate</b> (healthy brand, refresh, use nostalgia, keep core values) vs <b>completely change</b> (Vodafone → Telecel).",
+"<b>Equity</b> measures: financial value, stock-market approach, revenue premium (vs private label), consumer value. <b>Loyalty</b> comes from experience, emotion and value. Brand parity = little difference between rivals.",
+"<b>Packaging</b> is a marketing tool: label info, brand, influences purchase, promos, QR codes. International: adaptation vs standardisation."]],
+["3 · Buyer behaviour","Consumers follow a process; IMC gives the right message at each stage.",[
+"<b>Process</b>: problem recognition → information search → evaluation of alternatives → purchase → post-purchase.",
+"<b>Need types</b>: physical, social, psychological. Marketing can trigger needs.",
+"<b>Search</b>: internal (memory) then external (ads, reviews, friends, salespeople). Goal: get into the <b>consideration set</b>.",
+"<b>Search depends on</b>: ability (moderate knowledge searches most), motivation (involvement, need for cognition), costs vs benefits.",
+"<b>Attitude</b>: cognitive (think), affective (feel), conative (do). Sequences: Think-Feel-Act (high involvement: car, laptop), Feel-Act-Think (soft drink, fashion), Act-Think-Feel (low involvement: new snack, MoMo).",
+"<b>Values</b> are long-lasting beliefs; <b>cognitive mapping</b> = network of associations; repetition strengthens links.",
+"<b>Evaluation</b>: evoked set (considered), inept set (rejected), inert set (no feeling). Multiattribute = performance × importance. Also affect referral (go with overall feeling).",
+"<b>B2B</b>: buying centre roles, formal process. <b>Dual-channel</b>: sell to consumers and businesses."]],
+["4 · IMC planning process","Research, segment, position, set objectives, budget, schedule.",[
+"<b>Research</b>: product-specific (customers buy benefits, not features), consumer-oriented (behaviour, social factors, motives, lifestyle), target-market research. Focus groups: 8–12 people.",
+"<b>Good segment</b> = similar, distinct, large enough, reachable.",
+"<b>Consumer bases</b>: demographic (gender, age, life stage, income, education, culture), psychographic (VALS: Innovator, Thinker, Achiever, Experiencer, Believer, Striver, Maker, Survivor), generation, geographic, geodemographic, benefit, usage.",
+"<b>B2B bases</b>: industry, company size, location, product usage, customer value.",
+"<b>Positioning</b>: the image you want in the target’s mind vs competitors.",
+"Then: communication objectives, budget types, schedules, IMC components."]],
+["5 · Advertising campaign management","Theory, spending effects, agencies, creative brief.",[
+"<b>Hierarchy of effects</b>: awareness → knowledge → liking → preference → conviction → purchase. Does not fit impulse, discount, convenience or commodity buys.",
+"<b>Means-end</b>: attribute → benefit → value (organisational and personal). Ask what the product means to the buyer, not only what it is.",
+"<b>Visuals</b>: attention, emotion, recall; dual coding (picture + words). Concrete vs abstract visuals. Visuals still need words.",
+"<b>Spending effects</b>: threshold, diminishing returns, carryover, wear-out (repetition annoys), decay (forgetting).",
+"<b>In-house</b> (cheaper, consistent, fast) vs <b>external agency</b> (talent, trends, big campaigns) vs hybrid. Crowdsourcing: customer-made ads; risk is brand inconsistency.",
+"<b>Choosing an agency</b>: set goals → criteria → screen → references → shortlist 2–3 → creative pitch. Watch for conflicts of interest.",
+"<b>Creative brief</b> guides the creative team."]],
+["6 · Advertising design","Message strategy, appeals, spokespersons.",[
+"<b>Cognitive</b> (head): generic (category benefit), preemptive (claim it first), USP (provable difference), hyperbole (puffery, “best jollof”), comparative (direct names rival, indirect does not).",
+"<b>Affective</b> (heart): emotion, resonance (nostalgia, music), comfort marketing (old slogans and characters). <b>Conative</b> (action): get people to act.",
+"<b>Appeals</b>: fear, humour, sex, music, rational, emotional, scarcity.",
+"<b>Spokespersons</b>: celebrity, CEO, expert, typical person. Match source to message by credibility, attractiveness and likeability.",
+"<b>Ad script</b>: keep it clear, visual and focused on one message."]],
+["7 · Traditional media","Media planning: right audience, right media, right time.",[
+"<b>Media plan</b> sections: situation analysis, objectives/strategy/budget, media strategy (mix), scheduling, justification and measurement.",
+"<b>Roles</b>: account executive (client), account planner (insight), creative team, <b>media planner</b> (where, when, how often), <b>media buyer</b> (negotiates and buys).",
+"<b>Reach</b> (usually over 4 weeks), <b>frequency</b>, <b>OTS</b>, <b>GRPs = rating × number of ads</b>, <b>CPM = cost ÷ audience × 1,000</b>.",
+"<b>Media</b>: TV (broad, costly), radio, out-of-home, magazines (targeted), newspapers. Media mix example: 40% social, 25% YouTube, 20% radio, 15% outdoor.",
+"B2B media: trade press, directories, websites, trade shows."]],
+["8 · Digital marketing","Customers search, compare and buy on phones; every channel must tell the same story.",[
+"<b>Shopping shifts</b>: location, delivery (home, click-and-collect, on-demand), C2C selling, digitally delivered services (MoMo, banking).",
+"<b>Good e-commerce site</b>: search-optimised, customer-centred, mobile-optimised, consistent experience, integrated channels, brand engagement, tackles cart abandonment (show delivery fees early).",
+"<b>Strategies</b>: content marketing, native ads, blogs, podcasts, newsletters, email (permission), programmatic advertising, brand spiraling, PURLs.",
+"<b>SEO</b>: use the phrases customers search (“affordable wooden wardrobes in Kumasi”).",
+"<b>Social media</b>: each platform has its own marketing use; engage, do not just post."]],
+["9 · Alternative marketing","Unconventional contact points, word of mouth and experience.",[
+"<b>Buzz stages</b>: inoculation (introduce), incubation (early adopters), infection (widespread). Needs a unique product. <b>Stealth marketing</b> hides the sponsor and risks trust.",
+"<b>Advocates</b>: satisfied customers, sponsored consumers/ambassadors, employees. Stay authentic; avoid fake reviews and undisclosed paid posts.",
+"<b>Guerrilla</b>: low-budget, surprising, in public spaces. <b>Lifestyle</b>: tie to a way of life. <b>Experiential</b>: let people try it (sampling, events).",
+"<b>Product placement / branded entertainment</b>: brand inside content. <b>POP / in-store</b>: displays at the point of decision.",
+"<b>Brand communities</b>: customers bond with the brand and each other."]],
+["10 · Database, direct response, sales promotion","Know customers, keep them, then push sales.",[
+"<b>Database marketing</b>: collect → integrate and update → analyse and segment → personalise. Operational DB (transactions) vs marketing DB (customers and prospects).",
+"<b>Data warehouse</b>, coding, <b>data mining</b> (e.g. abandoned carts), <b>lifetime value analysis</b>, <b>customer clustering</b>.",
+"<b>Permission marketing</b>, <b>frequency/loyalty programs</b>, <b>CRM</b>. Use data responsibly: privacy and consent.",
+"<b>Direct response</b> and <b>personal selling</b> (selling process steps).",
+"<b>Sales promotion</b>: consumer promotions (aimed at buyers) vs trade promotions (aimed at retailers/wholesalers; concerns about dependence on deals)."]]];
+const T=[
+"2|Brand image|Feelings, perceptions and beliefs people hold about a brand","2|Overt name|Name that reveals what the company does, e.g. Ghana Post","2|Implied name|Name that hints at what the company does, e.g. FedEx","2|Conceptual name|Name that captures an idea, e.g. Google","2|Iconoclastic name|Unusual, distinctive name, e.g. Apple or Samsung","2|Family brand|One brand name used across a group of related products","2|Brand extension|Established brand name used for a new product or category","2|Flanker brand|New brand in the same category aimed at a different segment","2|Cannibalisation|A company’s new brand takes sales from its own existing brand","2|Ingredient branding|One brand is a component of another’s product","2|Cooperative branding|Two brands jointly create or market a product","2|Complementary branding|Two brands promoted together because they are consumed together","2|Stimulus codability|How far a logo evokes the same meaning for everyone","2|Brand rejuvenation|Refreshing a healthy brand for new buyers while keeping loyal ones","2|Brand equity|Extra value a product gains from a strong, trusted brand name","2|Brand parity|Customers see little difference between competing brands","2|Revenue premium|Extra revenue a brand earns over a private-label equivalent","2|Private brand|Retailer-owned brand sold mainly in its own outlets","2|Brand loyalty|Repeatedly buying one brand and resisting switching","2|Delight factor|Giving customers more than they expect","2|Adaptation strategy|Brand or product differs by country","2|Standardisation strategy|Same brand and product sold in all countries",
+"3|Evoked set|Brands a consumer seriously considers buying","3|Inept set|Known brands the consumer rejects","3|Inert set|Known brands the consumer feels neutral about","3|Internal search|Recalling brands from memory and past experience","3|External search|Seeking information from ads, reviews, friends and salespeople","3|Cognitive component|What a consumer thinks or believes","3|Affective component|What a consumer feels","3|Conative component|What a consumer intends or does","3|Multiattribute approach|Judging brands by performance × importance of attributes","3|Affect referral|Choosing based on overall feeling toward the brand","3|Cognitive mapping|Network of associations a consumer holds about a brand","3|Cognitive linkage|Mental connection between a brand and an idea","3|Involvement|How important the purchase is to the buyer","3|Buying centre|People who influence, approve, buy or use in a business purchase","3|Dual-channel marketing|Selling similar products to both consumers and businesses","3|Problem recognition|Gap between current and desired state",
+"4|Focus group|8 to 12 people discussing opinions and reactions","4|Market segment|Group of buyers sharing similar needs","4|Psychographic segmentation|Grouping by values, lifestyle and attitudes","4|VALS|Psychographic system with Innovators, Thinkers, Achievers and others","4|Geodemographic segmentation|Combining location with demographic traits","4|Benefit segmentation|Grouping by the benefit customers seek","4|Usage segmentation|Grouping by how much or how often people use a product","4|Geo-targeting|Showing messages to people in a specific location","4|Product positioning|Place a brand holds in the target’s mind versus rivals","4|Life-stage segmentation|Grouping by situation such as new parent or retired","4|Product-specific research|Finding which features and benefits customers value","4|Consumer-oriented research|Studying how and why people use a product",
+"5|Hierarchy of effects|Awareness, knowledge, liking, preference, conviction, purchase","5|Means-end theory|Links attribute to benefit to personal value","5|Dual coding|Pictures and words processed together for stronger memory","5|Threshold effect|Minimum ad spend needed before any impact","5|Diminishing returns|Each extra unit of spend adds less impact","5|Carryover effect|Ad impact that lasts until a later purchase","5|Wear-out effect|Repetition causes annoyance with an ad","5|Decay effect|Forgetting after advertising stops","5|Crowdsourcing|Customers create ads or ideas for the brand","5|Full-service agency|Provides strategy, creative, media buying and more","5|Creative pitch|Agency presents ideas to win the account","5|Creative brief|Document guiding the creative team","5|Concrete visual|Picture of a real, recognisable object","5|Abstract visual|Symbolic image that needs interpretation",
+"6|Generic message|Promotes a basic category benefit without claiming superiority","6|Preemptive message|Claims a benefit first so rivals look like copies","6|USP|Specific, provable claim of uniqueness","6|Hyperbole|Exaggerated claim that cannot be tested (puffery)","6|Comparative advertising|Compares a brand with competitors on price, quality or features","6|Affective strategy|Ad that makes customers feel something","6|Conative strategy|Ad that pushes people to act","6|Resonance advertising|Ad that reminds people of familiar memories","6|Comfort marketing|Bringing back old slogans, characters or music","6|Fear appeal|Warns of a threat to motivate action","6|Scarcity appeal|Stresses limited supply or time","6|Rational appeal|Uses facts, features and logic","6|Celebrity spokesperson|Famous person who endorses a brand","6|Typical-person spokesperson|Ordinary customer giving a testimonial",
+"7|Media planner|Decides where, when and how often to advertise","7|Media buyer|Negotiates and purchases ad time or space","7|Account planner|Provides consumer and market insight","7|Reach|Share of the target audience exposed at least once","7|Frequency|Average number of times the audience sees an ad","7|OTS|Opportunities to see an ad","7|GRP|Rating × number of ads","7|CPM|Cost per thousand audience members reached","7|Media mix|Combination of media used in a campaign","7|Out-of-home advertising|Billboards and other outdoor displays","7|Media strategy|Which media to use and why","7|Media schedule|When the ads will run",
+"8|Shopping cart abandonment|Customer leaves before completing an online purchase","8|Click-and-collect|Order online, pick up in store","8|C2C marketing|Individuals selling directly to other individuals","8|Content marketing|Useful content that attracts and engages customers","8|Native advertising|Paid content matching the look and feel of the platform","8|Programmatic advertising|Automated buying of online ad space","8|SEO|Optimising a site to rank higher in search results","8|PURL|Personalised web address for an individual recipient","8|Brand spiraling|Offline ads driving people to online channels","8|Permission-based email|Emailing only people who agreed to receive it","8|Mobile marketing|Reaching customers on phones with timely, personal messages","8|E-commerce|Buying and selling online",
+"9|Buzz marketing|Getting people to talk about a brand","9|Inoculation|Buzz stage where the product is introduced","9|Incubation|Buzz stage where early adopters try and recommend","9|Infection|Buzz stage where word of mouth spreads widely","9|Stealth marketing|Promotion that hides the sponsor’s identity","9|Guerrilla marketing|Low-budget, surprising tactics in public spaces","9|Lifestyle marketing|Tying a brand to a target group’s way of life","9|Experiential marketing|Letting customers experience the brand firsthand","9|Product placement|Brand appearing inside entertainment content","9|Branded entertainment|Content created around a brand","9|Point-of-purchase display|In-store display at the decision point","9|Brand community|Customers bonded by a shared brand","9|Brand advocate|Genuine fan who recommends the brand","9|Sponsored consumer|Person given samples to spread word about a brand",
+"10|Database marketing|Using customer data to personalise and target marketing","10|Operational database|Records day-to-day transactions","10|Marketing database|Customer and prospect data for marketing decisions","10|Data warehouse|Central store integrating data from many sources","10|Data mining|Searching data for patterns and insights","10|Customer lifetime value|Total value a customer brings over time","10|Customer clustering|Grouping customers with similar traits","10|Permission marketing|Contacting only customers who consent","10|Frequency program|Loyalty scheme rewarding repeat purchases","10|CRM|Managing and building customer relationships","10|Direct response marketing|Message prompting an immediate, measurable action","10|Personal selling|Face-to-face or live persuasion of a buyer","10|Consumer promotion|Incentive aimed at end buyers, e.g. a coupon","10|Trade promotion|Incentive aimed at retailers and wholesalers","10|Retention rate|Share of customers who keep buying","10|Sales promotion|Short-term incentive to stimulate purchase"];
+const SC=[
+"2|A shopper recognises Nike by the Swoosh alone|Stimulus codability","2|Melcom sells its own Nsupa water in its stores|Private brand","2|Verna’s owner launches Slemfit for a different market|Flanker brand","2|Nike moves from shoes into clothing under the same name|Brand extension","2|Intel chips are marketed inside Dell laptops|Ingredient branding","2|Fanmilk reruns old ads for older fans and adds young influencers|Brand rejuvenation","2|Several banks offer identical accounts and customers cannot tell them apart|Brand parity","2|A customer keeps using MTN MoMo despite rival promos|Brand loyalty","2|The same Coca-Cola name and product is sold worldwide|Standardisation strategy","2|Africa World Airlines tells you exactly what it does|Overt name","2|Working out how much extra a branded water earns over a store brand|Revenue premium",
+"3|A student remembers Samsung, Tecno and Infinix when buying a phone|Evoked set","3|Someone avoids a bank after a bad service experience|Inept set","3|Someone has heard of an insurer but feels nothing about it|Inert set","3|A hungry student decides to buy food|Problem recognition","3|A buyer watches YouTube reviews and asks friends before choosing a laptop|External search","3|A customer automatically thinks of MTN when needing mobile money|Internal search","3|“I will open an account with this bank”|Conative component","3|“I like this bank because it makes banking easy”|Affective component","3|A hotel buys accounting software with input from IT, finance and procurement|Buying centre","3|A water company sells in supermarkets and also to hotels and schools|Dual-channel marketing",
+"4|A bank targets university students with a student account|Market segment","4|A company groups buyers as Achievers, Strivers and Makers|VALS","4|A restaurant shows lunch ads only to people within a few km|Geo-targeting","4|Gym members grouped as weight-loss, strength or stress-relief seekers|Benefit segmentation","4|Eight potential customers discuss a new drink’s taste and packaging|Focus group","4|Presenting a bank as “the affordable bank for students” against rivals|Product positioning",
+"5|Moving buyers from awareness to knowledge to liking to purchase|Hierarchy of effects","5|A fridge ad is remembered when the old fridge breaks six months later|Carryover effect","5|After 50 views people say “change this advert”|Wear-out effect","5|Customers are asked to post videos of how they wear the new collection|Crowdsourcing","5|An agency presents campaign ideas to win the bank’s account|Creative pitch","5|Software attribute, fewer errors, then the manager’s job security|Means-end theory",
+"6|“Pure water for everyday refreshment”|Generic message","6|“The cavity-fighting toothpaste” said before rivals|Preemptive message","6|“Delivery in 30 minutes or your fee is refunded”|USP","6|“Our package gives twice the data of Brand X”|Comparative advertising","6|An ad uses a childhood Ghanaian song to trigger memories|Resonance advertising","6|“Only 100 units left. Order today”|Scarcity appeal","6|A customer in a testimonial says she switched banks|Typical-person spokesperson",
+"7|The team recommends radio during the morning business show|Media planner","7|The team calls the station and negotiates the rate|Media buyer","7|Share of the target who see an ad at least once|Reach","7|A radio package priced at GH₵30 per 1,000 listeners|CPM","7|40% social, 25% YouTube, 20% radio, 15% outdoor|Media mix",
+"8|A customer leaves after seeing the delivery fee|Shopping cart abandonment","8|Order on the app, collect at the shop|Click-and-collect","8|Using “wooden wardrobes in Kumasi” on the site to rank higher|SEO","8|A student sells a used laptop through a WhatsApp status|C2C marketing","8|Email sent only to people who opted in|Permission-based email",
+"9|Early customers recommend a new drink and post reviews|Incubation","9|A company hides that it paid people to praise its drink|Stealth marketing","9|Pet owners host house parties to taste a new dog food|Experiential marketing","9|A drink appears in a Ghanaian movie scene|Product placement","9|Chalk art on pavements promotes a new snack|Guerrilla marketing",
+"10|A supermarket sends offers based on loyalty-card purchases|Database marketing","10|Finding which items are bought together in sales records|Data mining","10|Estimating the total revenue a customer brings over the years|Customer lifetime value","10|A manufacturer gives retailers extra free stock to push its product|Trade promotion","10|A coupon in the newspaper for shoppers|Consumer promotion","10|A sales rep persuades a buyer face to face|Personal selling","10|Customers earn points for repeat purchases|Frequency program"];
+const P=T.map(x=>{const [l,t,d]=x.split('|');return{l:+l,t,d}}),S=SC.map(x=>{const [l,q,t]=x.split('|');return{l:+l,q,t}});
+const sh=a=>{a=[...a];for(let i=a.length;i-->1;){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},ri=a=>a[Math.random()*a.length|0],sm=a=>a.reduce((x,y)=>x+y,0);
+const mk=(l,q,c,w,e)=>{const o=sh([c,...w]);return{l,q,o,a:o.indexOf(c),e}};
+const pk=(c,pool)=>sh([...new Set(pool)].filter(x=>x!==c)).slice(0,3);
+const mkP=(p,ty)=>{const sa=P.filter(x=>x.l===p.l),e=p.t+': '+p.d;return ty?mk(p.l,`What does “${p.t}” mean?`,p.d,pk(p.d,sa.map(x=>x.d)),e):mk(p.l,`Which term matches: “${p.d}”?`,p.t,pk(p.t,sa.map(x=>x.t)),e)};
+const mkS=s=>{const p=P.find(x=>x.t===s.t);return mk(s.l,`${s.q}. Which concept is this?`,s.t,pk(s.t,P.filter(x=>x.l===s.l).map(x=>x.t)),s.t+': '+p.d)};
+const nq=(l,q,c,e,w,u='',x=''
+)=>{const f=v=>u+(+v).toLocaleString('en-GB',{maximumFractionDigits:2})+x;return mk(l,q,f(c),[...new Set(w.filter(v=>v>0&&isFinite(v)).map(f))].filter(v=>v!==f(c)).slice(0,3),e)};
+const G=[
+()=>{const r=ri([5,8,10,12,15,20,25]),n=ri([3,4,5,6,8,10,12]);return nq(7,`A programme has a ${r}% rating among the target audience and the ad runs ${n} times. GRPs?`,r*n,`GRPs = rating × ads = ${r} × ${n}`,[r+n,r*n*2,r*n/2,r*10,r*n+10])},
+()=>{const a=ri([100000,200000,250000,400000,500000]),m=ri([20,30,40,50,60,80]),c=m*a/1000;return nq(7,`An advert costs GH₵${c.toLocaleString()} and reaches ${a.toLocaleString()} people. CPM?`,m,`CPM = cost ÷ audience × 1,000 = ${m}`,[m*10,m/10,m*2,m/2,m+25],'GH₵')},
+()=>{const a=ri([200000,250000,500000]),b=ri([200000,250000,500000]),ca=ri([30,40,50,60]),cb=ca+ri([-10,10,20]),c=ca<cb?'Station A':'Station B';return mk(7,`Station A charges GH₵${(ca*a/1000).toLocaleString()} for ${a.toLocaleString()} listeners; Station B charges GH₵${(cb*b/1000).toLocaleString()} for ${b.toLocaleString()}. Which is more cost-efficient?`,c,[c==='Station A'?'Station B':'Station A','Both are equal','Cannot be determined'],`CPM A = ${ca}, CPM B = ${cb}. The lower CPM wins.`)},
+()=>{const b=ri([200000,400000,500000,800000]),p=ri([15,20,25,40]);return nq(7,`A GH₵${b.toLocaleString()} media budget puts ${p}% into radio. How much goes to radio?`,b*p/100,`${b.toLocaleString()} × ${p}%`,[b*p/1000,b/p,b*p/50,b-b*p/100],'GH₵')},
+()=>{const v=ri([8,10,12,15,20]),p=ri([4,5,6,7]);return nq(2,`A company is worth GH₵${v} billion on the stock market and its physical assets are worth GH₵${p} billion. How much is the brand and other intangibles worth (GH₵ billion)?`,v-p,`Stock-market approach: ${v} − ${p} = ${v-p}`,[v+p,v,p,(v-p)*2,v-p+3,v-p+5],'GH₵')},
+()=>{const b=ri([120,150,200,250]),p=ri([60,80,100]);return nq(2,`A branded water earns GH₵${b}m while a similar private-label product earns GH₵${p}m. What is the revenue premium (GH₵m)?`,b-p,`Revenue premium = ${b} − ${p}`,[b+p,b,p,(b-p)*2,b-p+30,b-p+50],'GH₵')},
+()=>{const w=[1,2,3].map(()=>ri([1,2,3,4,5])),c=[1,2,3].map(()=>ri([1,2,3,4,5])),t=w[0]*c[0]+w[1]*c[1]+w[2]*c[2];return nq(3,`Multiattribute approach: price (importance ${w[0]}, score ${c[0]}), battery (importance ${w[1]}, score ${c[1]}), camera (importance ${w[2]}, score ${c[2]}). Weighted total?`,t,'Sum of importance × score for each attribute',[t+4,t+7,t*2,t+12])},
+()=>{const t=ri([2000,5000,10000]),p=ri([20,30,40,50,60]);return nq(7,`Of ${t.toLocaleString()} target viewers, ${(t*p/100).toLocaleString()} saw the ad at least once. What is the reach?`,p,'Reach = people reached ÷ target × 100',[100-p,p*2,p/2,p+10],'','%')},
+()=>{const [g,r,f]=ri([[200,50,4],[300,60,5],[240,40,6],[400,80,5],[150,50,3],[180,60,3]]);return nq(7,`A media plan delivers ${g} GRPs with a reach of ${r}%. Average frequency?`,f,`Frequency = GRPs ÷ reach = ${g} ÷ ${r}%`,[f+2,f*2,f+1,g/10,r/10])},
+()=>{const s=ri([200,400,500,1000]),r=ri([60,70,80,90]);return nq(10,`A company had ${s} customers and ${s*r/100} are still buying a year later. Retention rate?`,r,'Retention rate = kept ÷ starting customers × 100',[100-r,r/2,r+10,r-20],'','%')},
+()=>{const m=ri([50,80,100,150]),y=ri([2,3,4,5]);return nq(10,`A customer spends GH₵${m} a month for ${y} years with no other costs. Lifetime revenue?`,m*12*y,`${m} × 12 × ${y}`,[m*y,m*12,m*y*10,m*12*y/2],'GH₵')},
+()=>{const p=ri([200,400,500,800]),d=ri([10,20,25,50]);return nq(10,`A sales promotion gives ${d}% off a GH₵${p} item. What does the customer pay?`,p*(100-d)/100,`${p} × (100 − ${d})%`,[p*d/100,p-d,p+p*d/100,p*(100-d)/1000],'GH₵')}];
+const seen={t:new Set(),s:new Set()};
+const draw=(k,pool,id,n,f)=>{let u=pool.filter(x=>!seen[k].has(id(x)));if(u.length<n){seen[k].clear();u=pool}u=sh(u).slice(0,n);u.forEach(x=>seen[k].add(id(x)));return u.map(f)};
+const TP=P.flatMap(p=>[[p,0],[p,1]]);
+const build=()=>sh([...sh(G).slice(0,8).map(g=>g()),...draw('s',S,x=>x.q,10,mkS),...draw('t',TP,x=>x[0].t+x[1],22,x=>mkP(x[0],x[1]))]);
+const $=s=>document.querySelector(s);
+$('#notes').innerHTML=N.map(([t,tip,b],i)=>`<details${i?'':' open'}><summary><span>L${t.split(' ')[0]}</span>${t.slice(4)}</summary><p class="tip">${tip}</p><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('');
+let st={};
+function bank(){$('#quiz').innerHTML=`<div class="q"><h2>40 random questions · 20 minutes</h2><p class="sub">${P.length*2+S.length} concept questions plus calculation questions with fresh numbers every time, so no two sets match. Each set: 22 terms, 10 scenarios, 8 calculations.</p><button class="btn pri" id="go">Start</button></div>`}
+function start(){clearInterval(st.tm);st={qs:build(),i:0,ans:[],t0:Date.now()};st.tm=setInterval(tick,1000);show()}
+function left(){return Math.max(0,1200-Math.round((Date.now()-st.t0)/1000))}
+function tick(){const s=left(),t=$('#tm');if(t)t.textContent=(s/60|0)+':'+String(s%60).padStart(2,'0');if(s<=0)finish()}
+function show(){const q=st.qs[st.i],a=st.ans[st.i],d=a!=null;$('#quiz').innerHTML=`<div class="bar"><span>Q ${st.i+1}/40 · L${q.l}</span><b id="tm"></b><button class="btn" id="rs">Restart</button></div><div class="q"><b>${q.q}</b>${q.o.map((o,j)=>`<button class="opt${d?(j===q.a?' ok':j===a?' no':''):''}" data-j="${j}"${d?' disabled':''}>${o}</button>`).join('')}${d?`<div class="ex">${q.e}</div><button class="btn pri" id="nx">${st.i<39?'Next':'Finish'}</button>`:''}</div>`;tick()}
+function finish(){clearInterval(st.tm);const m=st.qs.filter((q,i)=>st.ans[i]!==q.a),sc=40-m.length,u=Math.min(1200,Math.round((Date.now()-st.t0)/1000)),w={};m.forEach(q=>w[q.l]=(w[q.l]||0)+1);
+$('#quiz').innerHTML=`<div class="q"><h2>${sc} / 40 · ${Math.round(sc*2.5)}%</h2><p class="sub">Time used ${u/60|0}m ${u%60}s. ${m.length?'Revise: '+Object.entries(w).sort((a,b)=>b[1]-a[1]).map(([l,n])=>`L${l} (${n})`).join(', '):'Clean sweep.'}</p><button class="btn pri" id="rs">Restart with a new 40</button></div>`+(m.length?`<h3>Missed (${m.length})</h3>`+m.map(q=>`<div class="q"><b>${q.q}</b><div class="ex">Answer: ${q.o[q.a]}. ${q.e}</div></div>`).join(''):'')}
+$('#quiz').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='go'||b.id==='rs')return start();if(b.id==='nx'){if(st.i<39){st.i++;show()}else finish();return}if(b.classList.contains('opt')&&st.ans[st.i]==null){st.ans[st.i]=+b.dataset.j;show()}};
+bank();
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));['notes','quiz','calc'].forEach(s=>$('#'+s).hidden=s!==b.dataset.t)});
+function calc(){const f=n=>(+n).toLocaleString('en-GB',{maximumFractionDigits:2});
+$('#g').textContent='GRPs = '+f($('#r').value*$('#n').value);
+$('#m').textContent=$('#a').value>0?'CPM = GH₵'+f($('#c').value/$('#a').value*1000):'Enter an audience'}
+document.querySelectorAll('input').forEach(i=>i.oninput=calc);calc();
+const C2=[["Brand equity (stock-market approach)","market value − physical assets",[["Market value",10],["Physical assets",7]],v=>'Brand and intangibles = '+(v[0]-v[1])],
+["Revenue premium","branded − private-label revenue",[["Branded revenue",150],["Private-label revenue",100]],v=>'Premium = '+(v[0]-v[1])],
+["Media budget split","budget × share %",[["Budget (GH₵)",500000],["Share %",25]],v=>'GH₵'+(v[0]*v[1]/100).toLocaleString()],
+["Average frequency","GRPs ÷ reach %",[["GRPs",300],["Reach %",60]],v=>'Frequency = '+(v[0]/v[1]*100).toFixed(1)],
+["Lifetime revenue","monthly spend × 12 × years",[["Monthly spend (GH₵)",80],["Years",3]],v=>'GH₵'+(v[0]*12*v[1]).toLocaleString()],
+["Discounted price","price × (100 − discount %) ÷ 100",[["Price (GH₵)",400],["Discount %",20]],v=>'GH₵'+(v[0]*(100-v[1])/100).toLocaleString()],
+["Multiattribute score","Σ importance × performance",[["Importance 1",5],["Score 1",4],["Importance 2",3],["Score 2",5],["Importance 3",1],["Score 3",2]],v=>'Total = '+(v[0]*v[1]+v[2]*v[3]+v[4]*v[5])]];
+$('#more').innerHTML=C2.map(([t,f,fl],k)=>`<div class="calc"><b>${t}</b> <span class="ex">${f}</span><div class="row">${fl.map(([n,d])=>`<div>${n}<input type="number" data-k="${k}" value="${d}"></div>`).join('')}</div><div class="res" id="o${k}"></div></div>`).join('');
+const run=()=>C2.forEach(([,,,fn],k)=>$('#o'+k).textContent=fn([...document.querySelectorAll(`#more input[data-k="${k}"]`)].map(i=>+i.value)));
+document.querySelectorAll('#more input').forEach(i=>i.oninput=run);run();
+</script></main></body></html>
